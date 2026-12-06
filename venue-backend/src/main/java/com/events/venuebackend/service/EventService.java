@@ -1,5 +1,6 @@
 package com.events.venuebackend.service;
 
+import com.events.venuebackend.entity.Session;
 import com.events.venuebackend.entity.Event;
 import com.events.venuebackend.repository.EventRepository;
 import com.events.venuebackend.repository.RegistrationRepository;
@@ -54,6 +55,13 @@ public class EventService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
         }
         checkDates(data);
+                for (Session s : sessionRepo.findByEvent_EventIdOrderByStartDateTimeAsc(id)) {
+            if (s.getStartDateTime().toLocalDate().isBefore(data.getStartDate())
+                    || s.getEndDateTime().toLocalDate().isAfter(data.getEndDate())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Session '" + s.getSessionTitle() + "' falls outside the new event dates");
+            }
+        }
         existing.setEventCode(data.getEventCode());
         existing.setEventName(data.getEventName());
         existing.setEventType(data.getEventType());
@@ -62,7 +70,7 @@ public class EventService {
         existing.setDescription(data.getDescription());
         existing.setEventStatus(data.getEventStatus());
         existing.setMaxCapacity(data.getMaxCapacity());
-        return repo.save(existing);
+        return repo.save(existing);        
     }
 
     public void delete(Long id) {

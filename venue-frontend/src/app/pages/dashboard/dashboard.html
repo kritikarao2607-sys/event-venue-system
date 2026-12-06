@@ -1,0 +1,154 @@
+<section class="hero">
+  
+<div class="arc-stage">
+    
+<div class="arc">
+      
+@for (b of bars; track $index) {
+        
+<div class="bar"
+             
+[style.transform]="b.transform"
+             
+[style.width]="b.width"
+             
+[style.height]="b.height"
+             
+[style.color]="b.color"
+             
+[style.opacity]="b.opacity"
+             
+[style.animation-delay]="b.delay"></div>
+      
+}
+    
+</div>
+  
+</div>
+  
+<div class="hero-date">{{ today }}</div>
+  
+<div class="hero-content">
+    
+<h1 class="hero-title">Events, venues and people.<br><span>All in one place.</span></h1>
+    
+<div class="hero-side">
+      
+<strong>{{ counts().events }} events</strong> across <strong>{{ counts().venues }} venues</strong>,
+      
+with <strong>{{ counts().sessions }} sessions</strong> and
+      
+<strong>{{ counts().active }} attendees</strong> confirmed.
+    
+</div>
+  
+</div>
+</section>
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+<div class="row g-3 mb-4">
+  
+<div class="col-md-2 col-6">
+    
+<div class="card text-center"><div class="card-body">
+      
+<div class="fs-2 fw-bold">{{ counts().events }}</div><div class="text-muted stat-label">Events</div>
+    
+</div></div>
+  
+</div>
+  
+<div class="col-md-2 col-6">
+    
+<div class="card text-center"><div class="card-body">
+      
+<div class="fs-2 fw-bold">{{ counts().venues }}</div><div class="text-muted stat-label">Venues</div>
+    
+</div></div>
+  
+</div>
+  
+<div class="col-md-2 col-6">
+    
+<div class="card text-center"><div class="card-body">
+      
+<div class="fs-2 fw-bold">{{ counts().speakers }}</div><div class="text-muted stat-label">Speakers</div>
+    
+</div></div>
+  
+</div>
+  
+<div class="col-md-2 col-6">
+    
+<div class="card text-center"><div class="card-body">
+      
+<div class="fs-2 fw-bold">{{ counts().sessions }}</div><div class="text-muted stat-label">Sessions</div>
+    
+</div></div>
+  
+</div>
+  
+<div class="col-md-2 col-6">
+    
+<div class="card text-center border-success"><div class="card-body">
+      
+<div class="fs-2 fw-bold text-success">{{ counts().active }}</div><div class="text-muted stat-label">Active registrations</div>
+    
+</div></div>
+  
+</div>
+  
+<div class="col-md-2 col-6">
+    
+<div class="card text-center"><div class="card-body">
+      
+<div class="fs-2 fw-bold text-secondary">{{ counts().cancelled }}</div><div class="text-muted stat-label">Cancelled</div>
+    
+</div></div>
+  
+</div>
+</div>
+<h4 class="mb-3">Upcoming Events</h4>
+<table class="table table-hover align-middle">
+  
+<thead class="table-dark">
+    
+<tr><th>Event</th><th>Dates</th><th>Status</th><th style="width: 35%">Registrations</th><th></th></tr>
+  
+</thead>
+  
+<tbody>
+    
+@for (row of upcoming(); track row.event.eventId) {
+      
+<tr>
+        
+<td>{{ row.event.eventName }}</td>
+        
+<td>{{ row.event.startDate }} to {{ row.event.endDate }}</td>
+        
+<td>{{ row.event.eventStatus }}</td>
+        
+<td>
+          
+<div class="small mb-1">{{ row.active }} / {{ row.event.maxCapacity }}</div>
+          
+<div class="progress" style="height: 8px">
+            
+<div class="progress-bar" [class.bg-danger]="percent(row) >= 100" [style.width.%]="percent(row)"></div>
+          
+</div>
+        
+</td>
+        
+<td class="text-end"><a class="btn btn-sm btn-outline-secondary" [routerLink]="['/events', row.event.eventId]">View</a></td>
+      
+</tr>
+    
+} @empty {
+      
+<tr><td colspan="5" class="text-center text-muted">No upcoming events</td></tr>
+    
+}
+  
+</tbody>
+</table>

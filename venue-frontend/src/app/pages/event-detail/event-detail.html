@@ -1,0 +1,86 @@
+<a routerLink="/events" class="btn btn-link px-0 mb-2">Back to events</a>
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+@if (event(); as e) {
+  
+<div class="card mb-4">
+    
+<div class="card-body">
+      
+<h2 class="card-title">{{ e.eventName }} <span class="badge bg-secondary fs-6 align-middle">{{ e.eventStatus }}</span></h2>
+      
+<p class="text-muted mb-2">{{ e.eventCode }} · {{ e.eventType }} · {{ e.startDate }} to {{ e.endDate }}</p>
+      
+<p>{{ e.description }}</p>
+      
+<p class="mb-0"><strong>Registrations:</strong> {{ activeCount() }} / {{ e.maxCapacity }} seats taken</p>
+    
+</div>
+  
+</div>
+  
+<h4>Sessions</h4>
+  
+<table class="table table-striped mb-4">
+    
+<thead class="table-dark"><tr><th>Time</th><th>Title</th><th>Venue</th><th>Speaker</th><th>Capacity</th></tr></thead>
+    
+<tbody>
+      
+@for (s of sessions(); track s.sessionId) {
+        
+<tr>
+          
+<td class="text-nowrap">{{ s.startDateTime | date:'d MMM, h:mm a' }} to {{ s.endDateTime | date:'h:mm a' }}</td>
+          
+<td>{{ s.sessionTitle }}</td>
+          
+<td>{{ s.venue.venueName }}</td>
+          
+<td>{{ s.speaker.speakerName }}</td>
+          
+<td>{{ s.sessionCapacity }}</td>
+        
+</tr>
+      
+} @empty {
+        
+<tr><td colspan="5" class="text-center text-muted">No sessions yet</td></tr>
+      
+}
+    
+</tbody>
+  
+</table>
+  
+<h4>Attendees</h4>
+  
+<table class="table table-striped">
+    
+<thead class="table-dark"><tr><th>Name</th><th>Email</th><th>Date</th><th>Status</th></tr></thead>
+    
+<tbody>
+      
+@for (r of registrations(); track r.registrationId) {
+        
+<tr>
+          
+<td>{{ r.attendeeName }}</td>
+          
+<td>{{ r.attendeeEmail }}</td>
+          
+<td>{{ r.registrationDate }}</td>
+          
+<td>{{ r.registrationStatus }}</td>
+        
+</tr>
+      
+} @empty {
+        
+<tr><td colspan="4" class="text-center text-muted">No attendees yet</td></tr>
+      
+}
+    
+</tbody>
+  
+</table>
+}

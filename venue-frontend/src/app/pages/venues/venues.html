@@ -1,0 +1,122 @@
+<h2 class="mb-3">Venues</h2>
+@if (message()) { <div class="alert alert-success">{{ message() }}</div> }
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+<div class="card mb-4">
+  
+<div class="card-body">
+    
+<h5>{{ editingId() ? 'Edit Venue' : 'Add Venue' }}</h5>
+    
+<form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+      
+<div class="col-md-3">
+        
+<label class="form-label">Code *</label>
+        
+<input class="form-control" formControlName="venueCode" [class.is-invalid]="invalid('venueCode')">
+        
+<div class="invalid-feedback">Code is required (max 20 chars)</div>
+      
+</div>
+      
+<div class="col-md-5">
+        
+<label class="form-label">Name *</label>
+        
+<input class="form-control" formControlName="venueName" [class.is-invalid]="invalid('venueName')">
+        
+<div class="invalid-feedback">Name is required</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">City *</label>
+        
+<input class="form-control" formControlName="city" [class.is-invalid]="invalid('city')">
+        
+<div class="invalid-feedback">City is required</div>
+      
+</div>
+      
+<div class="col-md-5">
+        
+<label class="form-label">Address</label>
+        
+<input class="form-control" formControlName="address">
+      
+</div>
+      
+<div class="col-md-2">
+        
+<label class="form-label">Capacity *</label>
+        
+<input type="number" class="form-control" formControlName="capacity" [class.is-invalid]="invalid('capacity')">
+        
+<div class="invalid-feedback">Must be at least 1</div>
+      
+</div>
+      
+<div class="col-md-5">
+        
+<label class="form-label">Facilities</label>
+        
+<input class="form-control" formControlName="facilities">
+      
+</div>
+      
+<div class="col-12">
+        
+<button class="btn btn-primary me-2" type="submit">{{ editingId() ? 'Update' : 'Add' }}</button>
+        
+<button class="btn btn-secondary" type="button" (click)="reset()">Clear</button>
+      
+</div>
+    
+</form>
+  
+</div>
+</div>
+<input class="form-control mb-3" placeholder="Search by name or city..." (input)="onSearch($any($event.target).value)">
+<table class="table table-striped table-hover">
+  
+<thead class="table-dark">
+    
+<tr><th>Code</th><th>Name</th><th>City</th><th>Capacity</th><th>Facilities</th><th></th></tr>
+  
+</thead>
+  
+<tbody>
+    
+@for (v of venues(); track v.venueId) {
+      
+<tr>
+        
+<td>{{ v.venueCode }}</td>
+        
+<td>{{ v.venueName }}</td>
+        
+<td>{{ v.city }}</td>
+        
+<td>{{ v.capacity }}</td>
+        
+<td>{{ v.facilities }}</td>
+        
+<td class="text-end">
+          
+<button class="btn btn-sm btn-outline-primary me-1" (click)="edit(v)">Edit</button>
+          
+<button class="btn btn-sm btn-outline-danger" (click)="remove(v)">Delete</button>
+        
+</td>
+      
+</tr>
+    
+} @empty {
+      
+<tr><td colspan="6" class="text-center text-muted">No venues found</td></tr>
+    
+}
+  
+</tbody>
+</table>

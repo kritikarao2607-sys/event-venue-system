@@ -1,0 +1,165 @@
+<h2 class="mb-3">Session Timetable</h2>
+@if (message()) { <div class="alert alert-success">{{ message() }}</div> }
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+<div class="card mb-4">
+  
+<div class="card-body">
+    
+<h5>{{ editingId() ? 'Edit Session' : 'Schedule Session' }}</h5>
+    
+<form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+      
+<div class="col-md-4">
+        
+<label class="form-label">Event *</label>
+        
+<select class="form-select" formControlName="eventId" [class.is-invalid]="invalid('eventId')">
+          
+<option [ngValue]="null">Select event</option>
+          
+@for (e of events(); track e.eventId) { <option [ngValue]="e.eventId">{{ e.eventName }}</option> }
+        
+</select>
+        
+<div class="invalid-feedback">Pick an event</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Venue *</label>
+        
+<select class="form-select" formControlName="venueId" [class.is-invalid]="invalid('venueId')">
+          
+<option [ngValue]="null">Select venue</option>
+          
+@for (v of venues(); track v.venueId) { <option [ngValue]="v.venueId">{{ v.venueName }} (cap {{ v.capacity }})</option> }
+        
+</select>
+        
+<div class="invalid-feedback">Pick a venue</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Speaker *</label>
+        
+<select class="form-select" formControlName="speakerId" [class.is-invalid]="invalid('speakerId')">
+          
+<option [ngValue]="null">Select speaker</option>
+          
+@for (s of speakers(); track s.speakerId) { <option [ngValue]="s.speakerId">{{ s.speakerName }}</option> }
+        
+</select>
+        
+<div class="invalid-feedback">Pick a speaker</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Title *</label>
+        
+<input class="form-control" formControlName="sessionTitle" [class.is-invalid]="invalid('sessionTitle')">
+        
+<div class="invalid-feedback">Title is required</div>
+      
+</div>
+      
+<div class="col-md-3">
+        
+<label class="form-label">Start *</label>
+        
+<input type="datetime-local" class="form-control" formControlName="startDateTime" [class.is-invalid]="invalid('startDateTime')">
+        
+<div class="invalid-feedback">Start is required</div>
+      
+</div>
+      
+<div class="col-md-3">
+        
+<label class="form-label">End *</label>
+        
+<input type="datetime-local" class="form-control" formControlName="endDateTime" [class.is-invalid]="invalid('endDateTime')">
+        
+<div class="invalid-feedback">End is required</div>
+      
+</div>
+      
+<div class="col-md-2">
+        
+<label class="form-label">Capacity *</label>
+        
+<input type="number" class="form-control" formControlName="sessionCapacity" [class.is-invalid]="invalid('sessionCapacity')">
+        
+<div class="invalid-feedback">At least 1</div>
+      
+</div>
+      
+<div class="col-12">
+        
+<button class="btn btn-primary me-2" type="submit">{{ editingId() ? 'Update' : 'Schedule' }}</button>
+        
+<button class="btn btn-secondary" type="button" (click)="reset()">Clear</button>
+      
+</div>
+    
+</form>
+  
+</div>
+</div>
+<div class="mb-3" style="max-width: 400px">
+  
+<select class="form-select" (change)="onFilter($any($event.target).value)">
+    
+<option value="">All events</option>
+    
+@for (e of events(); track e.eventId) { <option [value]="e.eventId">{{ e.eventName }}</option> }
+  
+</select>
+</div>
+<table class="table table-striped table-hover">
+  
+<thead class="table-dark">
+    
+<tr><th>Time</th><th>Title</th><th>Event</th><th>Venue</th><th>Speaker</th><th>Capacity</th><th></th></tr>
+  
+</thead>
+  
+<tbody>
+    
+@for (s of sessions(); track s.sessionId) {
+      
+<tr>
+        
+<td class="text-nowrap">{{ s.startDateTime | date:'d MMM, h:mm a' }} to {{ s.endDateTime | date:'h:mm a' }}</td>
+        
+<td>{{ s.sessionTitle }}</td>
+        
+<td>{{ s.event.eventName }}</td>
+        
+<td>{{ s.venue.venueName }}</td>
+        
+<td>{{ s.speaker.speakerName }}</td>
+        
+<td>{{ s.sessionCapacity }}</td>
+        
+<td class="text-end text-nowrap">
+          
+<button class="btn btn-sm btn-outline-primary me-1" (click)="edit(s)">Edit</button>
+          
+<button class="btn btn-sm btn-outline-danger" (click)="remove(s)">Delete</button>
+        
+</td>
+      
+</tr>
+    
+} @empty {
+      
+<tr><td colspan="7" class="text-center text-muted">No sessions scheduled</td></tr>
+    
+}
+  
+</tbody>
+</table>

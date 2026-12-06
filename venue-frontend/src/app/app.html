@@ -1,0 +1,17 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Event Portal</a>
+    <div class="navbar-nav">
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a class="nav-link" routerLink="/venues" routerLinkActive="active">Venues</a>
+      <a class="nav-link" routerLink="/events" routerLinkActive="active">Events</a>
+      <a class="nav-link" routerLink="/speakers" routerLinkActive="active">Speakers</a>
+      <a class="nav-link" routerLink="/sessions" routerLinkActive="active">Sessions</a>
+      <a class="nav-link" routerLink="/registrations" routerLinkActive="active">Registrations</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet />
+</main>

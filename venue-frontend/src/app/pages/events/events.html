@@ -1,0 +1,150 @@
+<h2 class="mb-3">Events</h2>
+@if (message()) { <div class="alert alert-success">{{ message() }}</div> }
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+<div class="card mb-4">
+  
+<div class="card-body">
+    
+<h5>{{ editingId() ? 'Edit Event' : 'Add Event' }}</h5>
+    
+<form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+      
+<div class="col-md-2">
+        
+<label class="form-label">Code *</label>
+        
+<input class="form-control" formControlName="eventCode" [class.is-invalid]="invalid('eventCode')">
+        
+<div class="invalid-feedback">Code is required</div>
+      
+</div>
+      
+<div class="col-md-5">
+        
+<label class="form-label">Name *</label>
+        
+<input class="form-control" formControlName="eventName" [class.is-invalid]="invalid('eventName')">
+        
+<div class="invalid-feedback">Name is required</div>
+      
+</div>
+      
+<div class="col-md-3">
+        
+<label class="form-label">Type *</label>
+        
+<input class="form-control" formControlName="eventType" placeholder="Conference, Workshop..." [class.is-invalid]="invalid('eventType')">
+        
+<div class="invalid-feedback">Type is required</div>
+      
+</div>
+      
+<div class="col-md-2">
+        
+<label class="form-label">Status *</label>
+        
+<select class="form-select" formControlName="eventStatus">
+          
+@for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+        
+</select>
+      
+</div>
+      
+<div class="col-md-3">
+        
+<label class="form-label">Start date *</label>
+        
+<input type="date" class="form-control" formControlName="startDate" [class.is-invalid]="invalid('startDate')">
+        
+<div class="invalid-feedback">Start date is required</div>
+      
+</div>
+      
+<div class="col-md-3">
+        
+<label class="form-label">End date *</label>
+        
+<input type="date" class="form-control" formControlName="endDate" [class.is-invalid]="invalid('endDate')">
+        
+<div class="invalid-feedback">End date is required</div>
+      
+</div>
+      
+<div class="col-md-2">
+        
+<label class="form-label">Max capacity *</label>
+        
+<input type="number" class="form-control" formControlName="maxCapacity" [class.is-invalid]="invalid('maxCapacity')">
+        
+<div class="invalid-feedback">Must be at least 1</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Description</label>
+        
+<input class="form-control" formControlName="description">
+      
+</div>
+      
+<div class="col-12">
+        
+<button class="btn btn-primary me-2" type="submit">{{ editingId() ? 'Update' : 'Add' }}</button>
+        
+<button class="btn btn-secondary" type="button" (click)="reset()">Clear</button>
+      
+</div>
+    
+</form>
+  
+</div>
+</div>
+<input class="form-control mb-3" placeholder="Search by event name..." (input)="onSearch($any($event.target).value)">
+<table class="table table-striped table-hover">
+  
+<thead class="table-dark">
+    
+<tr><th>Code</th><th>Name</th><th>Type</th><th>Dates</th><th>Capacity</th><th>Status</th><th></th></tr>
+  
+</thead>
+  
+<tbody>
+    
+@for (e of events(); track e.eventId) {
+      
+<tr>
+        
+<td>{{ e.eventCode }}</td>
+        
+<td>{{ e.eventName }}</td>
+        
+<td>{{ e.eventType }}</td>
+        
+<td>{{ e.startDate }} to {{ e.endDate }}</td>
+        
+<td>{{ e.maxCapacity }}</td>
+        
+<td><span [class]="'badge ' + badge(e.eventStatus)">{{ e.eventStatus }}</span></td>
+        
+<td class="text-end text-nowrap">
+          
+<a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/events', e.eventId]">View</a>
+          
+<button class="btn btn-sm btn-outline-primary me-1" (click)="edit(e)">Edit</button>
+          
+<button class="btn btn-sm btn-outline-danger" (click)="remove(e)">Delete</button>
+        
+</td>
+      
+</tr>
+    
+} @empty {
+      
+<tr><td colspan="7" class="text-center text-muted">No events found</td></tr>
+    
+}
+  
+</tbody>
+</table>

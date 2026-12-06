@@ -1,0 +1,112 @@
+<h2 class="mb-3">Speakers</h2>
+@if (message()) { <div class="alert alert-success">{{ message() }}</div> }
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+<div class="card mb-4">
+  
+<div class="card-body">
+    
+<h5>{{ editingId() ? 'Edit Speaker' : 'Add Speaker' }}</h5>
+    
+<form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+      
+<div class="col-md-4">
+        
+<label class="form-label">Name *</label>
+        
+<input class="form-control" formControlName="speakerName" [class.is-invalid]="invalid('speakerName')">
+        
+<div class="invalid-feedback">Name is required</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Organisation</label>
+        
+<input class="form-control" formControlName="organisation">
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Email *</label>
+        
+<input type="email" class="form-control" formControlName="email" [class.is-invalid]="invalid('email')">
+        
+<div class="invalid-feedback">Enter a valid email</div>
+      
+</div>
+      
+<div class="col-md-4">
+        
+<label class="form-label">Phone</label>
+        
+<input class="form-control" formControlName="phone" [class.is-invalid]="invalid('phone')">
+        
+<div class="invalid-feedback">Phone must be 10 digits</div>
+      
+</div>
+      
+<div class="col-md-8">
+        
+<label class="form-label">Expertise</label>
+        
+<input class="form-control" formControlName="expertise">
+      
+</div>
+      
+<div class="col-12">
+        
+<button class="btn btn-primary me-2" type="submit">{{ editingId() ? 'Update' : 'Add' }}</button>
+        
+<button class="btn btn-secondary" type="button" (click)="reset()">Clear</button>
+      
+</div>
+    
+</form>
+  
+</div>
+</div>
+<input class="form-control mb-3" placeholder="Search by name or expertise..." (input)="onSearch($any($event.target).value)">
+<table class="table table-striped table-hover">
+  
+<thead class="table-dark">
+    
+<tr><th>Name</th><th>Organisation</th><th>Email</th><th>Phone</th><th>Expertise</th><th></th></tr>
+  
+</thead>
+  
+<tbody>
+    
+@for (s of speakers(); track s.speakerId) {
+      
+<tr>
+        
+<td>{{ s.speakerName }}</td>
+        
+<td>{{ s.organisation }}</td>
+        
+<td>{{ s.email }}</td>
+        
+<td>{{ s.phone }}</td>
+        
+<td>{{ s.expertise }}</td>
+        
+<td class="text-end text-nowrap">
+          
+<button class="btn btn-sm btn-outline-primary me-1" (click)="edit(s)">Edit</button>
+          
+<button class="btn btn-sm btn-outline-danger" (click)="remove(s)">Delete</button>
+        
+</td>
+      
+</tr>
+    
+} @empty {
+      
+<tr><td colspan="6" class="text-center text-muted">No speakers found</td></tr>
+    
+}
+  
+</tbody>
+</table>
