@@ -206,3 +206,28 @@ letter-spacing: 0.5px;
 .bg-success { background-color: #ff4f8b !important; }
 .bg-primary { background-color: var(--brand-2) !important; }
 main.container { padding-bottom: 3rem; }
+/* Navbar hover */
+.navbar .nav-link {
+  position: relative;
+  transition: color .2s ease;
+}
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 2px;
+  width: 0; height: 2px;
+  background: var(--brand);
+  transition: width .25s ease, left .25s ease;
+}
+.navbar .nav-link:hover { color: var(--brand) !important; }
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after { width: 70%; left: 15%; }
+
+/* Card hover */
+.card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(255, 79, 139, .18);
+}
