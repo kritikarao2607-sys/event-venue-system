@@ -123,3 +123,5 @@ INSERT INTO registration (event_id, attendee_name, attendee_email, phone, regist
 (1, 'Rahul Verma', 'rahul@example.com', '9123456780', CURDATE(), 'CANCELLED'),
   
 (1, 'Priya Nair', 'priya@example.com', '9988776655', CURDATE(), 'CONFIRMED');
+
+SHOW TABLES;
